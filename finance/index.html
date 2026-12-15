@@ -1,1 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Management System AMM VIB</title>
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b0.png">
+  <style>
+    html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#fff; }
+    #app-frame { position:fixed; inset:0; width:100vw; height:100vh; border:none; }
+  </style>
+</head>
+<body>
+  <iframe id="app-frame"
+    title="Finance Management System AMM VIB"
+    allow="clipboard-write; geolocation; camera; microphone; fullscreen"
+    allowfullscreen></iframe>
 
+  <script>
+    var APP_URL = "https://script.google.com/a/macros/amm.id/s/AKfycbwhdJ1Wutp6GXkh6zUuBa1w0CcYlEIyk4SBLF3Bqvk7Bs_tRjiten4XoR6Ak3d6ZGRL7g/exec";
+    document.getElementById("app-frame").src = APP_URL + (window.location.search || "");
+  </script>
+</body>
+</html>
