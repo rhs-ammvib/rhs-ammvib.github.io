@@ -1,24 +1,53 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finance Management System AMM VIB</title>
-  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b0.png">
-  <style>
-    html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#fff; }
-    #app-frame { position:fixed; inset:0; width:100vw; height:100vh; border:none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E30B0B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AMM Finance">
+<meta name="application-name" content="AMM Finance">
+<title>AMM Finance - Finance Management System</title>
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b0.png">
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b0.png">
+<style>
+  :root{--h:100vh}
+  @supports (height:100dvh){:root{--h:100dvh}}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff;overscroll-behavior:none}
+  #app{position:fixed;top:0;left:0;right:0;width:100%;height:var(--h);border:0;display:block;background:#fff}
+  #ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#9E0A0A;background:#fff;transition:opacity .35s}
+  #ld i{width:42px;height:42px;border-radius:50%;border:4px solid #fde2e2;border-top-color:#E30B0B;animation:sp 0.9s linear infinite}
+  #ld.off{opacity:0;pointer-events:none}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
-  <iframe id="app-frame"
-    title="Finance Management System AMM VIB"
-    allow="clipboard-write; geolocation; camera; microphone; fullscreen"
-    allowfullscreen></iframe>
-
-  <script>
-    var APP_URL = "https://script.google.com/a/macros/amm.id/s/AKfycbwhdJ1Wutp6GXkh6zUuBa1w0CcYlEIyk4SBLF3Bqvk7Bs_tRjiten4XoR6Ak3d6ZGRL7g/exec";
-    document.getElementById("app-frame").src = APP_URL + (window.location.search || "");
-  </script>
+<div id="ld"><i></i>Memuat AMM Finance...</div>
+<!-- GANTI src di bawah dengan URL /exec web app Apps Script Anda -->
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbwhdJ1Wutp6GXkh6zUuBa1w0CcYlEIyk4SBLF3Bqvk7Bs_tRjiten4XoR6Ak3d6ZGRL7g/exec"
+  allow="clipboard-read; clipboard-write; camera; publickey-credentials-get *; publickey-credentials-create *"
+  allowfullscreen></iframe>
+<script>
+  // Tinggi iframe = tinggi layar yang benar-benar terlihat (mengikuti toolbar browser, putar layar, keyboard)
+  (function () {
+    var f = document.getElementById('app');
+    function fit() {
+      var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      document.documentElement.style.setProperty('--h', Math.round(h) + 'px');
+      window.scrollTo(0, 0);
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+    if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+    // teruskan parameter (mis. ?page=approval dari link WA) ke web app
+    if (location.search) f.src = f.src.split('?')[0] + location.search;
+    f.addEventListener('load', function () { document.getElementById('ld').classList.add('off'); });
+    setTimeout(function () { document.getElementById('ld').classList.add('off'); }, 8000);
+  })();
+</script>
 </body>
 </html>
